@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            color: #263238;
+        }
+
+        /* 2. Element Selector */
+        p {
+            line-height: 1.6;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: #123c69;
+            text-align: center;
+        }
+
+        /* 4. Class Selector */
+        .intro {
+            text-align: center;
+            color: #526477;
+        }
+
+        /* 5. Grouping Selector */
+        h1, h2 {
+            font-family: Georgia, serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        /* 6. Descendant Selector */
+        .course-details p {
+            color: #455a64;
+        }
+
+        /* 7. Child Selector */
+        .course-details > p {
+            background-color: #eef5ff;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            font-weight: bold;
+            color: #00695c;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            letter-spacing: 0.2px;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid #90a4ae;
+            padding: 9px;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        input[type="email"] {
+            border: 2px solid #90a4ae;
+            padding: 9px;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        a:hover {
+            color: #d84315;
+            text-decoration: underline;
+        }
+
+        input:focus {
+            outline: 2px solid #1976d2;
+            border-color: #1976d2;
+            background-color: #f5faff;
+        }
+
+        .course-list li:first-child {
+            color: #087f23;
+            font-weight: bold;
+        }
+
+        .course-list li:last-child {
+            color: #ad1457;
+            font-weight: bold;
+        }
+
+        .course-list li:nth-child(2) {
+            background-color: #fff3cd;
+        }
+
+        .course-list li {
+            padding: 7px;
+            margin: 4px 0;
+        }
+
+        /* 12. Pseudo-elements */
+
+        .description::first-letter {
+            font-size: 28px;
+            color: #1565c0;
+            font-weight: bold;
+        }
+
+        .description::first-line {
+            font-style: italic;
+        }
+
+        .important-note::before {
+            content: "Note: ";
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .important-note::after {
+            content: " *";
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        form {
+            margin-top: 25px;
+            padding: 18px;
+            background-color: #f1f8e9;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 9px;
+            border-radius: 5px;
+        }
+
+        select {
+            width: 100%;
+            border: 2px solid #90a4ae;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: #1565c0;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        .links {
+            margin-top: 20px;
+        }
+
+        .links a {
+            margin-right: 15px;
+            color: #1565c0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1 id="main-heading">Course Information</h1>
+
+        <p class="intro">
+            Explore our courses and begin your learning journey.
+        </p>
+
+        <section class="course-details">
+
+            <h2>Web Development Course</h2>
+
+            <p class="description">
+                Learn how to create attractive and interactive websites.
+                This course introduces HTML, CSS and JavaScript.
+            </p>
+
+            <p>Duration: 3 Months</p>
+
+            <p>Level: Beginner</p>
+
+        </section>
+
+        <section>
+
+            <h2>Available Courses</h2>
+
+            <ul class="course-list">
+                <li>HTML Fundamentals</li>
+                <li>CSS Fundamentals</li>
+                <li>JavaScript Programming</li>
+                <li>React Basics</li>
+                <li>Database Fundamentals</li>
+            </ul>
+
+        </section>
+
+        <section>
+
+            <h2>Student Details</h2>
+
+            <p><strong>Student Name:</strong> Revathi</p>
+
+            <p>
+                <strong>Department:</strong>
+                Computer Science and Engineering
+            </p>
+
+            <p><strong>Qualification:</strong> B.Tech</p>
+
+            <p class="important-note">
+                Please enter valid details for registration.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Course Registration</h2>
+
+            <form action="#" method="get">
+
+                <label for="student-name">Student Name</label>
+
+                <input
+                    type="text"
+                    id="student-name"
+                    name="studentName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="course">Select Course</label>
+
+                <select id="course" name="course">
+                    <option value="">-- Choose a course --</option>
+                    <option value="html">HTML Fundamentals</option>
+                    <option value="css">CSS Fundamentals</option>
+                    <option value="javascript">JavaScript Programming</option>
+                    <option value="react">React Basics</option>
+                </select>
+
+                <br>
+
+                <button type="submit">Register Now</button>
+
+                <button type="reset">Clear Form</button>
+
+            </form>
+
+        </section>
+
+        <section class="links">
+
+            <h2>Useful Links</h2>
+
+            <a href="https://www.w3schools.com/html/" target="_blank">
+                Learn HTML
+            </a>
+
+            <a href="https://www.w3schools.com/css/" target="_blank">
+                Learn CSS
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
