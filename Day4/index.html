@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Student Information Management</h1>
+            <p>JavaScript Fundamentals Practical Application</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Student Information -->
+        <section class="card">
+            <h2>Student Information</h2>
+
+            <div class="student-details">
+                <div>
+                    <span>Student Name</span>
+                    <h3 id="studentName">Revathi</h3>
+                </div>
+
+                <div>
+                    <span>Student ID</span>
+                    <h3 id="studentId">23-0518</h3>
+                </div>
+
+                <div>
+                    <span>Course</span>
+                    <h3 id="studentCourse">B.Tech CSE</h3>
+                </div>
+
+                <div>
+                    <span>CGPA</span>
+                    <h3 id="studentCgpa">8.35</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- JavaScript Concepts -->
+        <section class="card">
+            <h2>JavaScript Fundamentals</h2>
+            <p>
+                This application demonstrates JavaScript tokens,
+                variables, hoisting and different data types.
+            </p>
+
+            <div class="concept-grid">
+                <div class="concept">Identifiers & Tokens</div>
+                <div class="concept">Variables</div>
+                <div class="concept">Hoisting</div>
+                <div class="concept">Data Types</div>
+            </div>
+        </section>
+
+        <!-- Student Names -->
+        <section class="card">
+            <h2>Student Names Management</h2>
+
+            <p>Student records are manipulated using JavaScript array methods.</p>
+
+            <div class="student-list" id="studentList"></div>
+
+            <div class="buttons">
+                <button onclick="addStudent()">Add Student</button>
+                <button onclick="removeStudent()">Remove Student</button>
+                <button onclick="sortStudents()">Sort Students</button>
+                <button onclick="reverseStudents()">Reverse Students</button>
+                <button onclick="resetStudents()">Reset Students</button>
+            </div>
+        </section>
+
+        <!-- Console Output -->
+        <section class="card">
+            <div class="output-heading">
+                <div>
+                    <h2>JavaScript Execution Output</h2>
+                    <p>View the practical results below.</p>
+                </div>
+
+                <button class="clear-btn" onclick="clearOutput()">
+                    Clear Output
+                </button>
+            </div>
+
+            <pre id="output">JavaScript output will appear here...</pre>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Information Management System | JavaScript Practical</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
