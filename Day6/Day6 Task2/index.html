@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Explorer | DummyJSON</title>
+
+    <style>
+
+        /* General Styling */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(135deg, #172554, #1e40af);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        /* Search and Filter */
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .controls input,
+        .controls select {
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .controls input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .controls input:focus,
+        .controls select:focus {
+            border-color: #2563eb;
+        }
+
+        .controls select {
+            min-width: 210px;
+            cursor: pointer;
+        }
+
+        /* Result Information */
+
+        .result-info {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #475569;
+        }
+
+        /* Product List */
+
+        .product-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Product Card */
+
+        .product-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        /* Product Image */
+
+        .image-container {
+            width: 230px;
+            height: 200px;
+            flex-shrink: 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            position: relative;
+            padding: 12px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Discount Badge */
+
+        .discount {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #dc2626;
+            color: white;
+            padding: 7px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Product Details */
+
+        .product-details {
+            flex: 1;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: capitalize;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        /* Rating */
+
+        .rating {
+            color: #d97706;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        /* Price */
+
+        .price {
+            font-size: 23px;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        /* Loading and Error */
+
+        .message {
+            text-align: center;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 650px) {
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .controls input,
+            .controls select {
+                width: 100%;
+            }
+
+            .product-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .image-container {
+                width: 100%;
+                height: 220px;
+            }
+
+            .product-title {
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>Product Explorer</h1>
+
+        <p>Discover and explore products from DummyJSON</p>
+
+    </header>
+
+
+    <!-- Main Section -->
+
+    <main class="container">
+
+        <!-- Search and Category Filter -->
+
+        <div class="controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products by title..."
+            >
+
+            <select id="categoryFilter">
+
+                <option value="all">All Categories</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Product Count -->
+
+        <div class="result-info" id="resultInfo">
+
+            Loading products...
+
+        </div>
+
+
+        <!-- Product Display -->
+
+        <section class="product-grid" id="productContainer">
+
+            <div class="message">
+                Loading products...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>Product data powered by DummyJSON API</p>
+
+    </footer>
+
+
+    <script>
+
+        // API URL
+
+        const API_URL = "https://dummyjson.com/products?limit=0";
+
+
+        // DOM Elements
+
+        const productContainer =
+            document.getElementById("productContainer");
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const resultInfo =
+            document.getElementById("resultInfo");
+
+
+        // Store API Products
+
+        let products = [];
+
+
+        // Fetch Products from DummyJSON
+
+        async function fetchProducts() {
+
+            try {
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+
+                    throw new Error("Failed to fetch products");
+
+                }
+
+                const data = await response.json();
+
+                products = data.products;
+
+                displayCategories();
+
+                displayProducts(products);
+
+            }
+
+            catch (error) {
+
+                productContainer.innerHTML = `
+                    <div class="message">
+                        Unable to load products.
+                        Please check your internet connection.
+                    </div>
+                `;
+
+                resultInfo.textContent = "Error loading products.";
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // Display Unique Categories
+
+        function displayCategories() {
+
+            const categories = [
+                ...new Set(
+                    products.map(product => product.category)
+                )
+            ];
+
+            categories.forEach(category => {
+
+                const option = document.createElement("option");
+
+                option.value = category;
+
+                option.textContent = category;
+
+                categoryFilter.appendChild(option);
+
+            });
+
+        }
+
+
+        // Display Products
+
+        function displayProducts(productList) {
+
+            productContainer.innerHTML = "";
+
+            resultInfo.textContent =
+                `Showing ${productList.length} products`;
+
+
+            // No Products Found
+
+            if (productList.length === 0) {
+
+                productContainer.innerHTML = `
+                    <div class="message">
+                        No products found. Try another search.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            // Create Product Cards
+
+            productList.forEach(product => {
+
+                const card = document.createElement("article");
+
+                card.className = "product-card";
+
+
+                card.innerHTML = `
+
+                    <!-- Product Image -->
+
+                    <div class="image-container">
+
+                        <span class="discount">
+
+                            ${Number(product.discountPercentage).toFixed(1)}% OFF
+
+                        </span>
+
+                        <img
+                            src="${product.thumbnail}"
+                            alt="${product.title}"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+
+                    <!-- Product Information -->
+
+                    <div class="product-details">
+
+                        <span class="category">
+
+                            ${product.category}
+
+                        </span>
+
+
+                        <h2 class="product-title">
+
+                            ${product.title}
+
+                        </h2>
+
+
+                        <p class="description">
+
+                            ${product.description}
+
+                        </p>
+
+
+                        <p class="rating">
+
+                            ★ ${product.rating} / 5
+
+                        </p>
+
+
+                        <p class="price">
+
+                            $${Number(product.price).toFixed(2)}
+
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                productContainer.appendChild(card);
+
+            });
+
+        }
+
+
+        // Search and Category Filtering
+
+        function filterProducts() {
+
+            const searchText =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedCategory =
+                categoryFilter.value;
+
+
+            const filteredProducts = products.filter(product => {
+
+                const matchesSearch =
+                    product.title.toLowerCase().includes(searchText);
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    product.category === selectedCategory;
+
+
+                return matchesSearch && matchesCategory;
+
+            });
+
+
+            displayProducts(filteredProducts);
+
+        }
+
+
+        // Search Event
+
+        searchInput.addEventListener(
+            "input",
+            filterProducts
+        );
+
+
+        // Category Event
+
+        categoryFilter.addEventListener(
+            "change",
+            filterProducts
+        );
+
+
+        // Initialize Application
+
+        fetchProducts();
+
+    </script>
+
+</body>
+
+</html>

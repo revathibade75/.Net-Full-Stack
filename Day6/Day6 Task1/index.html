@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSphere | Technical Skills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Skill<span>Sphere.</span></div>
+        <div class="nav-text">Explore Your Potential</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="tag">TECHNICAL SKILLS DIRECTORY</span>
+            <h1>Discover Your <span>Next Skill.</span></h1>
+            <p>
+                Explore programming languages, frameworks and
+                technologies. Find exactly what you are looking for.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="container">
+
+        <section class="skills-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Technical Skills</h2>
+                    <p>Search and discover your favourite technologies.</p>
+                </div>
+                <span class="skill-badge">15 Skills</span>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search HTML, Java, Python, React..."
+                    oninput="searchSkills()"
+                >
+
+                <button id="clearBtn" onclick="clearSearch()">
+                    Clear
+                </button>
+            </div>
+
+            <!-- Search Results -->
+            <div class="results-header">
+                <span id="resultCount">Showing all 15 skills</span>
+                <span class="live-status">
+                    <span class="dot"></span> Live Search
+                </span>
+            </div>
+
+            <!-- Skills Display -->
+            <div id="skillList" class="skill-grid"></div>
+
+            <!-- Empty Message -->
+            <div id="emptyMessage" class="empty-message">
+                <span>🔍</span>
+                <h3>No Skills Found</h3>
+                <p>Try searching with a different keyword.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Skill<span>Sphere.</span></h3>
+        <p>Learn. Explore. Grow.</p>
+        <p class="copyright">
+            © 2026 SkillSphere. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
