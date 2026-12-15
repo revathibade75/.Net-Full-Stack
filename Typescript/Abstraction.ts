@@ -16,7 +16,6 @@ abstract class UPIPaymentProcess implements Transaction {
     abstract netBanking(totalPrice: number): boolean;
     abstract cardPayment(totalPrice: number): boolean;
 }
-
 // Abstract class 2
 abstract class NetBankingPaymentProcess extends UPIPaymentProcess {
 
@@ -57,3 +56,4 @@ p1.netBanking(5000);
 p1.cardPayment(9500);
 
 p1.transactionSuccess();
+
