@@ -1,0 +1,58 @@
+
+<section class="students-section">
+
+  <h1>Our Students</h1>
+
+  <p class="subtitle">
+    Explore our students and their academic information.
+  </p>
+
+  <div class="filters">
+
+    <a routerLink="/students"
+       [class.selected]="selectedDepartment === 'ALL'">
+       All Students
+    </a>
+
+    <a routerLink="/students"
+       [queryParams]="{department: 'CSE'}"
+       [class.selected]="selectedDepartment === 'CSE'">
+       CSE
+    </a>
+
+    <a routerLink="/students"
+       [queryParams]="{department: 'ECE'}"
+       [class.selected]="selectedDepartment === 'ECE'">
+       ECE
+    </a>
+
+    <a routerLink="/students"
+       [queryParams]="{department: 'IT'}"
+       [class.selected]="selectedDepartment === 'IT'">
+       IT
+    </a>
+
+  </div>
+
+  <h2>
+    {{ selectedDepartment === 'ALL'
+       ? 'All Students'
+       : selectedDepartment + ' Department Students' }}
+  </h2>
+
+  <div class="student-grid">
+
+    @for (student of filteredStudents; track student.id) {
+
+      <app-student-card [student]="student">
+      </app-student-card>
+
+    } @empty {
+
+      <p>No students found in this department.</p>
+
+    }
+
+  </div>
+
+</section>

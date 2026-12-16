@@ -1,0 +1,56 @@
+
+.students-section {
+  padding: 45px 7%;
+  background: #f8fafc;
+  min-height: 500px;
+}
+
+.students-section h1 {
+  text-align: center;
+  color: #172554;
+  font-size: 34px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #64748b;
+  margin: 15px 0 30px;
+}
+
+.students-section h2 {
+  color: #172554;
+  margin: 30px 0 20px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filters a {
+  padding: 10px 24px;
+  border: 1px solid #2563eb;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #2563eb;
+}
+
+.filters a:hover,
+.filters a.selected {
+  background: #2563eb;
+  color: white;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+@media (max-width: 600px) {
+  .students-section {
+    padding: 30px 5%;
+  }
+}

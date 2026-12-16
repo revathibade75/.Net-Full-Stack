@@ -1,0 +1,21 @@
+.footer {
+  background: #172554;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.footer-content p {
+  color: #cbd5e1;
+  margin: 8px 0;
+}
+
+.copyright {
+  font-size: 14px;
+  margin-top: 18px !important;
+}
