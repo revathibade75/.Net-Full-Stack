@@ -1,0 +1,16 @@
+
+.unauthorized-container {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.unauthorized-container h2 {
+  font-weight: 700;
+}
+
+.unauthorized-container p {
+  font-size: 16px;
+}

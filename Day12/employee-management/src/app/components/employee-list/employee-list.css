@@ -1,0 +1,25 @@
+
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.card-header {
+  padding: 18px;
+}
+
+table {
+  font-size: 14px;
+}
+
+th {
+  white-space: nowrap;
+}
+
+td {
+  vertical-align: middle;
+}
+
+button {
+  white-space: nowrap;
+}

@@ -1,0 +1,68 @@
+
+<div class="card shadow-sm">
+
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+
+    <h4 class="mb-0">Employee List</h4>
+
+    <button class="btn btn-success"
+            (click)="addEmployee()">
+      + Add Employee
+    </button>
+
+  </div>
+
+  <div class="card-body table-responsive">
+
+    <table class="table table-bordered table-hover align-middle">
+
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Designation</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let employee of employeeList">
+
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.designation }}</td>
+          <td>{{ employee.department }}</td>
+          <td>₹{{ employee.salary }}</td>
+
+          <td>
+            <button class="btn btn-sm btn-warning me-2"
+                    (click)="editEmployee(employee)">
+              Edit
+            </button>
+
+            <button class="btn btn-sm btn-danger"
+                    (click)="deleteEmployee(employee.id)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="employeeList.length === 0">
+          <td colspan="7" class="text-center">
+            No employees found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

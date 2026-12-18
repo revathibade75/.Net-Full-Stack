@@ -1,0 +1,16 @@
+
+.welcome-section h2 {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.dashboard-card {
+  min-height: 120px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h2 {
+  font-weight: 700;
+}

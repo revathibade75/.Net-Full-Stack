@@ -1,0 +1,10 @@
+
+.main-content {
+  min-height: 80vh;
+  padding: 20px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
