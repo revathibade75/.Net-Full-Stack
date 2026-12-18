@@ -129,5 +129,71 @@ export const movies: Movie[] = [
     availableSeats: 60,
     status: 'Now Showing',
     showTimings: ['10:00 AM', '2:30 PM', '7:00 PM']
+  },
+
+  {
+    id: 9,
+    name: 'Paradise',
+    poster: 'https://m.media-amazon.com/images/M/MV5BZjBmN2ZiMjgtMmI3ZC00NzAwLWEzOGQtNGQ4MzdjMDcwMDllXkEyXkFqcGc%40._V1_.jpg',
+    language: 'Telugu',
+    genre: 'Action Drama',
+    description: 'A story of survival, rebellion and the struggle against oppression.',
+    releaseDate: '2026-09-24',
+    duration: 173,
+    ticketPrice: 250,
+    discountPercentage: 0.10,
+    rating: 4.0,
+    availableSeats: 40,
+    status: 'Now Showing',
+    showTimings: ['10:00 AM', '2:00 PM', '6:00 PM']
+  },
+  {
+    id: 10,
+    name: 'Ranabaali',
+    poster: 'https://www.easterneye.biz/media-library/vijay-deverakonda-ranabaali.jpg?id=63325280&width=980',
+    language: 'Telugu',
+    genre: 'Historical Action Drama',
+    description: 'A historical action drama featuring Vijay Deverakonda in a period setting.',
+    releaseDate: '2026-09-11',
+    duration: 160,
+    ticketPrice: 280,
+    discountPercentage: 0.10,
+    rating: 8.0,
+    availableSeats: 50,
+    status: 'Now Showing',
+    showTimings: ['11:00 AM', '3:00 PM', '7:00 PM']
+  },
+  {
+    id: 11,
+    name: 'Mysa',
+    poster: 'https://m.media-amazon.com/images/M/MV5BNGY4MjYzZTMtOGExZi00MWIzLThmZjQtMWE2OWZmMzdhOGM5XkEyXkFqcGc%40._V1_.jpg',
+    language: 'Telugu',
+    genre: 'Action Thriller',
+    description: 'An intense action story featuring a fierce female protagonist.',
+    releaseDate: '2026-12-25',
+    duration: 150,
+    ticketPrice: 250,
+    discountPercentage: 0.15,
+    rating: 7.5,
+    availableSeats: 45,
+    status: 'Coming Soon',
+    showTimings: ['10:00 AM', '2:00 PM', '6:00 PM']
+  },
+  {
+    id: 12,
+    name: 'Papa',
+    poster: 'https://cdn.district.in/movies-assets/images/cinema/Papa-Poster-01---Gallery-8b426e90-a63c-11ef-b945-57c02e367648.jpg',
+    language: 'Telugu',
+    genre: 'Family Drama',
+    description: 'An emotional family story about parenthood and relationships.',
+    releaseDate: '2024-11-29',
+    duration: 140,
+    ticketPrice: 200,
+    discountPercentage: 0.10,
+    rating: 7.0,
+    availableSeats: 35,
+    status: 'Now Showing',
+    showTimings: ['9:00 AM', '1:00 PM', '5:00 PM']
   }
+
 ];
