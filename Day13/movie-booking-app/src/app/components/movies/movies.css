@@ -1,0 +1,22 @@
+
+.container {
+  max-width: 1400px;
+}
+
+h2 {
+  color: #212529;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.form-select {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.alert {
+  border-radius: 10px;
+}

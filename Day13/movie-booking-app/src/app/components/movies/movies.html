@@ -1,0 +1,162 @@
+
+<div class="container my-4" id="movies">
+
+  <!-- Page Heading -->
+
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Movie Ticket Booking</h2>
+    <p class="text-muted">
+      Explore movies and book your favourite shows!
+    </p>
+  </div>
+
+  <!-- Filters -->
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+      <div class="row g-3">
+
+        <!-- Language Filter -->
+
+        <div class="col-md-4">
+
+          <label class="form-label fw-bold">
+            Select Language
+          </label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedLanguage">
+
+            <option
+              *ngFor="let language of languages"
+              [value]="language">
+
+              {{ language }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Status Filter -->
+
+        <div class="col-md-4">
+
+          <label class="form-label fw-bold">
+            Select Movie Status
+          </label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedStatus">
+
+            <option
+              *ngFor="let status of statuses"
+              [value]="status">
+
+              {{ status }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Timing Filter -->
+
+        <div class="col-md-4">
+
+          <label class="form-label fw-bold">
+            Select Show Timing
+          </label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedTiming">
+
+            <option value="All">All Timings</option>
+
+            <option
+              *ngFor="let timing of showTimings"
+              [value]="timing">
+
+              {{ timing }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- Reset Filters -->
+
+      <div class="text-end mt-3">
+
+        <button
+          class="btn btn-outline-secondary btn-sm"
+          (click)="selectedLanguage = 'All';
+                   selectedStatus = 'All';
+                   selectedTiming = 'All'">
+
+          Reset Filters
+
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Movie Count -->
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h5 class="fw-bold">
+      Available Movies
+    </h5>
+
+    <span class="badge bg-primary">
+      {{ filteredMovies.length }} Movies
+    </span>
+
+  </div>
+
+  <!-- Movie Cards -->
+
+  <div class="row g-4">
+
+    <ng-container *ngFor="let movie of filteredMovies">
+
+      <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+
+        <app-movie-card
+          [movie]="movie"
+          (bookTicket)="bookTicket($event)">
+        </app-movie-card>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+  <!-- No Movies Found -->
+
+  <div
+    *ngIf="filteredMovies.length === 0"
+    class="alert alert-warning text-center mt-4">
+
+    <h5>No Movies Found!</h5>
+
+    <p class="mb-0">
+      Please select different filters to see available movies.
+    </p>
+
+  </div>
+
+</div>
