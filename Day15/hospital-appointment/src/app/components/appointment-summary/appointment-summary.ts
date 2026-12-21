@@ -24,6 +24,7 @@ export class AppointmentSummary {
     ).length;
   }
 
+  
   get cancelledAppointments(): number {
     return this.appointments.filter(
       a => a.status === 'Cancelled'
