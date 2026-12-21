@@ -1,0 +1,50 @@
+
+<div class="container mt-4">
+
+  <h2 class="text-primary text-center mb-4">
+    Appointment Summary
+  </h2>
+
+  <div class="row text-center">
+
+    <!-- Total Appointments -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow border-primary">
+        <div class="card-body">
+          <h5 class="card-title text-primary">
+            Total Appointments
+          </h5>
+
+          <h2>{{ totalAppointments }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmed Appointments -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow border-success">
+        <div class="card-body">
+          <h5 class="card-title text-success">
+            Confirmed Appointments
+          </h5>
+
+          <h2>{{ confirmedAppointments }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancelled Appointments -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow border-danger">
+        <div class="card-body">
+          <h5 class="card-title text-danger">
+            Cancelled Appointments
+          </h5>
+
+          <h2>{{ cancelledAppointments }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

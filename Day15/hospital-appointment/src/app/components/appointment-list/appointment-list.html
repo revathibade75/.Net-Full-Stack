@@ -1,0 +1,54 @@
+
+<div class="container mt-4">
+
+  <h2 class="text-primary mb-4">
+    Appointment List
+  </h2>
+
+  <!-- Search and Filter -->
+  <div class="row mb-4">
+
+    <div class="col-md-6 mb-2">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by patient name..."
+        [(ngModel)]="searchText">
+    </div>
+
+    <div class="col-md-6 mb-2">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedDepartment">
+
+        <option value="">All Departments</option>
+
+        <option *ngFor="let dept of departments"
+                [value]="dept">
+          {{ dept }}
+        </option>
+
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Appointment Cards -->
+  <div *ngIf="filteredAppointments.length > 0; else noAppointments">
+
+    <app-appointment-card
+      *ngFor="let appointment of filteredAppointments"
+      [appointment]="appointment"
+      (cancelAppointment)="cancelAppointment($event)">
+    </app-appointment-card>
+
+  </div>
+
+  <!-- Empty Message -->
+  <ng-template #noAppointments>
+    <div class="alert alert-warning text-center">
+      No Appointments Found
+    </div>
+  </ng-template>
+
+</div>

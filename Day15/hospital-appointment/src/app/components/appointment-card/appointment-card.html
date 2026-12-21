@@ -1,0 +1,57 @@
+
+<div class="card shadow-sm mb-3">
+
+  <div class="card-body">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+      <h5 class="card-title text-primary mb-0">
+        Appointment #{{ appointment.id }}
+      </h5>
+
+      <span
+        class="badge"
+        [ngClass]="appointment.status === 'Confirmed'
+          ? 'bg-success'
+          : 'bg-danger'">
+
+        {{ appointment.status }}
+
+      </span>
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-6">
+        <p><strong>Patient Name:</strong> {{ appointment.patientName }}</p>
+
+        <p><strong>Age:</strong> {{ appointment.age }}</p>
+
+        <p><strong>Gender:</strong> {{ appointment.gender }}</p>
+
+        <p><strong>Doctor:</strong> {{ appointment.doctorName }}</p>
+      </div>
+
+      <div class="col-md-6">
+        <p><strong>Department:</strong> {{ appointment.department }}</p>
+
+        <p><strong>Date:</strong> {{ appointment.appointmentDate }}</p>
+
+        <p><strong>Time:</strong> {{ appointment.appointmentTime }}</p>
+      </div>
+
+    </div>
+
+    <button
+      class="btn btn-danger btn-sm"
+      [disabled]="appointment.status === 'Cancelled'"
+      (click)="onCancel()">
+
+      Cancel Appointment
+
+    </button>
+
+  </div>
+
+</div>

@@ -1,0 +1,17 @@
+
+.card {
+  border-radius: 12px;
+  border-width: 2px;
+  min-height: 140px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card-body h2 {
+  font-size: 35px;
+  font-weight: bold;
+  margin-top: 15px;
+}

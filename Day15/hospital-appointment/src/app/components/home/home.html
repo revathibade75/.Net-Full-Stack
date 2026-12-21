@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <div class="row align-items-center">
+
+    <div class="col-md-6">
+      <h1 class="text-primary fw-bold">
+        Welcome to {{ hospitalName }}
+      </h1>
+
+      <p class="lead mt-3">
+        {{ description }}
+      </p>
+
+      <button
+        class="btn btn-primary btn-lg mt-3"
+        (click)="bookAppointment()">
+        Book Appointment
+      </button>
+    </div>
+
+    <div class="col-md-6 mt-4">
+      <img
+        [src]="hospitalImage"
+        class="img-fluid rounded shadow"
+        alt="Hospital Image">
+    </div>
+
+  </div>
+</div>

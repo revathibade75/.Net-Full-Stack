@@ -1,0 +1,29 @@
+
+.card {
+  border: none;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.2);
+}
+
+button {
+  min-width: 150px;
+}
