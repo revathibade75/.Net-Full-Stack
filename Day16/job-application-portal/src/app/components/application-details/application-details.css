@@ -1,0 +1,43 @@
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 15px 20px;
+}
+
+.card-header h4 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-body p {
+  margin-top: 5px;
+  color: #555;
+}
+
+.card-body strong {
+  color: #222;
+}
+
+.table th {
+  background-color: #f1f6ff;
+}
+
+.border {
+  border-color: #dee2e6 !important;
+}
+
+@media (max-width: 576px) {
+
+  .card-body {
+    padding: 15px;
+  }
+
+}

@@ -1,0 +1,804 @@
+
+<div class="container my-5">
+
+  <div class="card shadow-lg border-0">
+
+    <div class="card-header bg-primary text-white text-center py-3">
+      <h2 class="mb-0">Online Job Application Portal</h2>
+      <p class="mb-0">Complete the form to apply for a job</p>
+    </div>
+
+    <div class="card-body p-4">
+
+      <!-- SUCCESS MESSAGE -->
+      <div *ngIf="successMessage"
+           class="alert alert-success">
+        {{ successMessage }}
+
+        <div class="mt-2">
+          <button
+            type="button"
+            class="btn btn-success btn-sm"
+            routerLink="/applications">
+            View Applications
+          </button>
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div *ngIf="errorMessage"
+           class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+
+      <form
+        [formGroup]="applicationForm"
+        (ngSubmit)="onSubmit()"
+        novalidate>
+
+        <!-- SECTION A: PERSONAL INFORMATION -->
+
+        <h4 class="section-title">A. Personal Information</h4>
+
+        <div formGroupName="personalInformation">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Full Name *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="fullName"
+                [class.is-invalid]="isInvalid('personalInformation.fullName')">
+
+              <div class="invalid-feedback">
+                <span *ngIf="personalInformation.get('fullName')?.hasError('required')">
+                  Full name is required.
+                </span>
+
+                <span *ngIf="personalInformation.get('fullName')?.hasError('minlength')">
+                  Minimum 3 characters required.
+                </span>
+
+                <span *ngIf="personalInformation.get('fullName')?.hasError('nameInvalid')">
+                  Name must contain only alphabetic characters and spaces.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email *</label>
+
+              <input
+                type="email"
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="isInvalid('personalInformation.email')">
+
+              <div class="invalid-feedback">
+                <span *ngIf="personalInformation.get('email')?.hasError('required')">
+                  Email is required.
+                </span>
+
+                <span *ngIf="personalInformation.get('email')?.hasError('email')">
+                  Enter a valid email address.
+                </span>
+
+                <span *ngIf="personalInformation.get('email')?.hasError('emailDomainInvalid')">
+                  Please enter an email with an allowed domain.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Phone Number *</label>
+
+              <input
+                type="tel"
+                maxlength="10"
+                class="form-control"
+                formControlName="phoneNumber"
+                [class.is-invalid]="isInvalid('personalInformation.phoneNumber')">
+
+              <div class="invalid-feedback">
+                Enter exactly 10 digits.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date of Birth *</label>
+
+              <input
+                type="date"
+                class="form-control"
+                formControlName="dateOfBirth"
+                [class.is-invalid]="isInvalid('personalInformation.dateOfBirth')">
+
+              <div class="invalid-feedback">
+                Applicant must be at least 18 years old.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label d-block">Gender *</label>
+
+              <div class="form-check form-check-inline">
+                <input
+                  type="radio"
+                  class="form-check-input"
+                  value="Male"
+                  formControlName="gender">
+                <label class="form-check-label">Male</label>
+              </div>
+
+              <div class="form-check form-check-inline">
+                <input
+                  type="radio"
+                  class="form-check-input"
+                  value="Female"
+                  formControlName="gender">
+                <label class="form-check-label">Female</label>
+              </div>
+
+              <div class="form-check form-check-inline">
+                <input
+                  type="radio"
+                  class="form-check-input"
+                  value="Other"
+                  formControlName="gender">
+                <label class="form-check-label">Other</label>
+              </div>
+
+              <div class="text-danger small"
+                   *ngIf="isInvalid('personalInformation.gender')">
+                Please select gender.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">City *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="city"
+                [class.is-invalid]="isInvalid('personalInformation.city')">
+
+              <div class="invalid-feedback">
+                City is required.
+              </div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Address *</label>
+
+              <textarea
+                class="form-control"
+                rows="2"
+                formControlName="address"
+                [class.is-invalid]="isInvalid('personalInformation.address')">
+              </textarea>
+
+              <div class="invalid-feedback">
+                Address must contain at least 10 characters.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">PIN Code *</label>
+
+              <input
+                type="text"
+                maxlength="6"
+                class="form-control"
+                formControlName="pinCode"
+                [class.is-invalid]="isInvalid('personalInformation.pinCode')">
+
+              <div class="invalid-feedback">
+                PIN Code must contain exactly 6 digits.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <hr>
+
+        <!-- SECTION B: EDUCATIONAL INFORMATION -->
+
+        <h4 class="section-title">B. Educational Information</h4>
+
+        <div formGroupName="educationalInformation">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Qualification *</label>
+
+              <select
+                class="form-select"
+                formControlName="qualification"
+                [class.is-invalid]="isInvalid('educationalInformation.qualification')">
+
+                <option value="">Select Qualification</option>
+                <option>B.Tech</option>
+                <option>B.E</option>
+                <option>B.Sc</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>M.Tech</option>
+                <option>MBA</option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Please select qualification.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Specialization *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="specialization"
+                [class.is-invalid]="isInvalid('educationalInformation.specialization')">
+
+              <div class="invalid-feedback">
+                Specialization is required.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">College Name *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="collegeName"
+                [class.is-invalid]="isInvalid('educationalInformation.collegeName')">
+
+              <div class="invalid-feedback">
+                College name is required.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Graduation Year *</label>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="graduationYear"
+                [class.is-invalid]="isInvalid('educationalInformation.graduationYear')">
+
+              <div class="invalid-feedback">
+                Enter a valid graduation year that is not in the future.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Percentage *</label>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="percentage"
+                [class.is-invalid]="isInvalid('educationalInformation.percentage')">
+
+              <div class="invalid-feedback">
+                Percentage must be between 0 and 100.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <hr>
+
+        <!-- SECTION C: PROFESSIONAL INFORMATION -->
+
+        <h4 class="section-title">C. Professional Information</h4>
+
+        <div formGroupName="professionalInformation">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Job Role *</label>
+
+              <select
+                class="form-select"
+                formControlName="jobRole"
+                [class.is-invalid]="isInvalid('professionalInformation.jobRole')">
+
+                <option value="">Select Job Role</option>
+                <option>Frontend Developer</option>
+                <option>Backend Developer</option>
+                <option>Full Stack Developer</option>
+                <option>Software Tester</option>
+                <option>Data Analyst</option>
+                <option>UI/UX Designer</option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Please select a job role.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Experience Type *</label>
+
+              <select
+                class="form-select"
+                formControlName="experienceType">
+
+                <option value="Fresher">Fresher</option>
+                <option value="Experienced">Experienced</option>
+
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3"
+                 *ngIf="professionalInformation.get('experienceType')?.value === 'Experienced'">
+
+              <label class="form-label">Years of Experience *</label>
+
+              <input
+                type="number"
+                min="0.1"
+                class="form-control"
+                formControlName="yearsOfExperience"
+                [class.is-invalid]="isInvalid('professionalInformation.yearsOfExperience')">
+
+              <div class="invalid-feedback">
+                Years of experience must be greater than zero.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3"
+                 *ngIf="professionalInformation.get('experienceType')?.value === 'Experienced'">
+
+              <label class="form-label">Previous Company *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="previousCompany"
+                [class.is-invalid]="isInvalid('professionalInformation.previousCompany')">
+
+              <div class="invalid-feedback">
+                Previous company is required.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Expected Salary (₹) *</label>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="expectedSalary"
+                [class.is-invalid]="isInvalid('professionalInformation.expectedSalary')">
+
+              <div class="invalid-feedback">
+                Expected salary must be at least ₹15,000.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Preferred Location *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="preferredLocation"
+                [class.is-invalid]="isInvalid('professionalInformation.preferredLocation')">
+
+              <div class="invalid-feedback">
+                Preferred location is required.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3"
+                 *ngIf="professionalInformation.get('experienceType')?.value === 'Experienced'">
+
+              <label class="form-label">Notice Period *</label>
+
+              <select
+                class="form-select"
+                formControlName="noticePeriod"
+                [class.is-invalid]="isInvalid('professionalInformation.noticePeriod')">
+
+                <option value="">Select Notice Period</option>
+                <option>Immediate</option>
+                <option>15 Days</option>
+                <option>30 Days</option>
+                <option>60 Days</option>
+                <option>90 Days</option>
+
+              </select>
+
+              <div class="invalid-feedback">
+                Notice period is required.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <hr>
+
+        <!-- SECTION D: TECHNICAL SKILLS -->
+
+        <h4 class="section-title">D. Technical Skills</h4>
+
+        <div formArrayName="skills">
+
+          <div
+            class="card p-3 mb-3"
+            *ngFor="let skill of skills.controls; let i = index"
+            [formGroupName]="i">
+
+            <div class="row align-items-end">
+
+              <div class="col-md-5 mb-2">
+                <label class="form-label">
+                  Skill Name *
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="skillName"
+                  [class.is-invalid]="skill.get('skillName')?.invalid &&
+                    (skill.get('skillName')?.touched || skill.get('skillName')?.dirty)">
+
+                <div class="invalid-feedback">
+                  Skill name is required.
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-2">
+                <label class="form-label">
+                  Proficiency *
+                </label>
+
+                <select
+                  class="form-select"
+                  formControlName="proficiency">
+
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+
+                </select>
+              </div>
+
+              <div class="col-md-3 mb-2">
+                <button
+                  type="button"
+                  class="btn btn-danger w-100"
+                  (click)="removeSkill(i)"
+                  [disabled]="skills.length === 1">
+
+                  Remove
+
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="text-danger mb-2"
+               *ngIf="skills.hasError('duplicateSkill')">
+            Duplicate skill names are not allowed.
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            (click)="addSkill()"
+            [disabled]="skills.length >= maxSkills">
+
+            + Add Skill
+
+          </button>
+
+          <small class="text-muted ms-2">
+            Maximum 10 skills allowed.
+          </small>
+
+        </div>
+
+        <hr>
+
+        <!-- SECTION E: PROJECT DETAILS -->
+
+        <h4 class="section-title">E. Project Details</h4>
+
+        <div formArrayName="projects">
+
+          <div
+            class="card p-3 mb-3"
+            *ngFor="let project of projects.controls; let i = index"
+            [formGroupName]="i">
+
+            <h6 class="text-primary">
+              Project {{ i + 1 }}
+            </h6>
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Project Title *</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="projectTitle"
+                  [class.is-invalid]="project.get('projectTitle')?.invalid &&
+                    project.get('projectTitle')?.touched">
+
+                <div class="invalid-feedback">
+                  Project title is required.
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Technologies Used *</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="technologiesUsed"
+                  [class.is-invalid]="project.get('technologiesUsed')?.invalid &&
+                    project.get('technologiesUsed')?.touched">
+
+                <div class="invalid-feedback">
+                  Technologies used are required.
+                </div>
+              </div>
+
+              <div class="col-md-12 mb-3">
+                <label class="form-label">Project Description *</label>
+
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  formControlName="projectDescription"
+                  [class.is-invalid]="project.get('projectDescription')?.invalid &&
+                    project.get('projectDescription')?.touched">
+                </textarea>
+
+                <div class="invalid-feedback">
+                  Project description must contain at least 20 characters.
+                </div>
+              </div>
+
+              <div class="col-md-8 mb-3">
+                <label class="form-label">GitHub Repository URL</label>
+
+                <input
+                  type="url"
+                  class="form-control"
+                  placeholder="https://github.com/username/project"
+                  formControlName="githubUrl"
+                  [class.is-invalid]="project.get('githubUrl')?.invalid &&
+                    project.get('githubUrl')?.touched">
+
+                <div class="invalid-feedback">
+                  Enter a valid GitHub repository URL.
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-3 d-flex align-items-end">
+                <button
+                  type="button"
+                  class="btn btn-danger w-100"
+                  (click)="removeProject(i)">
+
+                  Remove Project
+
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            (click)="addProject()">
+
+            + Add Project
+
+          </button>
+
+        </div>
+
+        <hr>
+
+        <!-- SECTION F: ACCOUNT INFORMATION -->
+
+        <h4 class="section-title">F. Account Information</h4>
+
+        <div formGroupName="accountInformation">
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Username *</label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="username"
+                [class.is-invalid]="isInvalid('accountInformation.username')">
+
+              <div class="invalid-feedback">
+                <span *ngIf="accountInformation.get('username')?.hasError('required')">
+                  Username is required.
+                </span>
+
+                <span *ngIf="accountInformation.get('username')?.hasError('minlength')">
+                  Username must contain at least 5 characters.
+                </span>
+
+                <span *ngIf="accountInformation.get('username')?.hasError('usernameInvalid')">
+                  Username must start with a letter and contain only letters, numbers and underscores.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Password *</label>
+
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password"
+                [class.is-invalid]="isInvalid('accountInformation.password')">
+
+              <div class="text-danger small mt-1"
+                   *ngIf="isInvalid('accountInformation.password')">
+
+                <div *ngIf="accountInformation.get('password')?.hasError('required')">
+                  Password is required.
+                </div>
+
+                <div *ngIf="accountInformation.get('password')?.hasError('minlength') ||
+                            accountInformation.get('password')?.hasError('minLength')">
+                  Minimum 6 characters required.
+                </div>
+
+                <div *ngIf="accountInformation.get('password')?.hasError('uppercase')">
+                  Include at least one uppercase letter.
+                </div>
+
+                <div *ngIf="accountInformation.get('password')?.hasError('lowercase')">
+                  Include at least one lowercase letter.
+                </div>
+
+                <div *ngIf="accountInformation.get('password')?.hasError('number')">
+                  Include at least one number.
+                </div>
+
+                <div *ngIf="accountInformation.get('password')?.hasError('specialCharacter')">
+                  Include at least one special character.
+                </div>
+
+                <div *ngIf="accountInformation.get('password')?.hasError('whitespace')">
+                  Password must not contain spaces.
+                </div>
+
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Confirm Password *</label>
+
+              <input
+                type="password"
+                class="form-control"
+                formControlName="confirmPassword"
+                [class.is-invalid]="isInvalid('accountInformation.confirmPassword') ||
+                  (accountInformation.hasError('passwordMismatch') &&
+                  accountInformation.get('confirmPassword')?.touched)">
+
+              <div class="invalid-feedback">
+                <span *ngIf="accountInformation.get('confirmPassword')?.hasError('required')">
+                  Please confirm your password.
+                </span>
+
+                <span *ngIf="accountInformation.hasError('passwordMismatch')">
+                  Password and Confirm Password do not match.
+                </span>
+              </div>
+            </div>
+
+            <div class="col-md-12 mb-3">
+
+              <div class="form-check">
+
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="termsAccepted"
+                  formControlName="termsAccepted">
+
+                <label
+                  class="form-check-label"
+                  for="termsAccepted">
+
+                  I accept the Terms and Conditions *
+
+                </label>
+
+              </div>
+
+              <div
+                class="text-danger small"
+                *ngIf="isInvalid('accountInformation.termsAccepted')">
+
+                You must accept the Terms and Conditions.
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <hr>
+
+        <!-- FORM ACTIONS -->
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="loadSampleData()">
+
+            Load Sample Data
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-warning"
+            (click)="resetForm()">
+
+            Reset Form
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary px-5"
+            [disabled]="applicationForm.invalid">
+
+            Submit Application
+
+          </button>
+
+        </div>
+
+        <div
+          class="text-danger text-center mt-3"
+          *ngIf="applicationForm.invalid">
+
+          Please fill all required fields correctly to enable Submit.
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

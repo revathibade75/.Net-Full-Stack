@@ -1,0 +1,20 @@
+.home-section {
+  background-color: #f1f6ff;
+  border-radius: 15px;
+}
+
+.home-section p {
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}

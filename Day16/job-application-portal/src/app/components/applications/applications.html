@@ -1,0 +1,186 @@
+<div class="container my-5">
+
+  <div class="text-center mb-4">
+
+    <h1 class="text-primary fw-bold">
+      Submitted Applications
+    </h1>
+
+    <p class="text-muted">
+      View and manage all submitted job applications.
+    </p>
+
+  </div>
+
+  <!-- Search and Filter -->
+
+  <div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+
+          <label class="form-label fw-bold">
+            Search Applicant
+          </label>
+
+         <input
+  type="text"
+  class="form-control"
+  placeholder="Search by applicant name..."
+  [formControl]="searchControl">
+
+        </div>
+
+        <div class="col-md-6 mb-3">
+
+          <label class="form-label fw-bold">
+            Filter by Job Role
+          </label>
+
+          <select class="form-select" [formControl]="roleControl">
+
+  <option value="">All Job Roles</option>
+
+  <option *ngFor="let role of jobRoles" [value]="role">
+    {{ role }}
+  </option>
+
+</select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Application Count -->
+
+  <h5 class="mb-3">
+
+    Total Applications:
+    <span class="badge bg-primary">
+      {{ applications.length }}
+    </span>
+
+  </h5>
+
+  <!-- No Applications -->
+
+  <div
+    class="alert alert-info text-center"
+    *ngIf="filteredApplications.length === 0">
+
+    <h5>No Applications Found</h5>
+
+    <p class="mb-0">
+      No applications match your search or filter.
+    </p>
+
+  </div>
+
+  <!-- Applications Table -->
+
+  <div
+    class="table-responsive"
+    *ngIf="filteredApplications.length > 0">
+
+    <table class="table table-bordered table-hover align-middle">
+
+      <thead class="table-primary">
+
+        <tr>
+          <th>S.No</th>
+          <th>Applicant Name</th>
+          <th>Email</th>
+          <th>Qualification</th>
+          <th>Job Role</th>
+          <th>Experience</th>
+          <th>Technical Skills</th>
+          <th>Expected Salary</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let app of filteredApplications; let i = index">
+
+          <td>{{ i + 1 }}</td>
+
+          <td class="fw-bold">
+            {{ app.personalInformation.fullName }}
+          </td>
+
+          <td>
+            {{ app.personalInformation.email }}
+          </td>
+
+          <td>
+            {{ app.educationalInformation.qualification }}
+          </td>
+
+          <td>
+            {{ app.professionalInformation.jobRole }}
+          </td>
+
+          <td>
+            <span class="badge bg-info text-dark">
+              {{ app.professionalInformation.experienceType }}
+            </span>
+          </td>
+
+          <td>
+
+            <span
+              class="badge bg-secondary me-1 mb-1"
+              *ngFor="let skill of app.skills">
+
+              {{ skill.skillName }}
+
+            </span>
+
+          </td>
+
+          <td>
+            {{ app.professionalInformation.expectedSalary | currency:'INR':'symbol':'1.0-0' }}
+          </td>
+
+          <td>
+
+            <div class="d-flex gap-2">
+
+              <a
+                class="btn btn-sm btn-primary"
+                [routerLink]="['/applications', app.id]">
+
+                View Details
+
+              </a>
+
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="deleteApplication(app.id)">
+
+                Delete
+
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
