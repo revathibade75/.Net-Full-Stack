@@ -1,0 +1,15 @@
+D:\HCL\Day17\BankingManagement\bin\Debug\net10.0\BankingManagement.exe
+D:\HCL\Day17\BankingManagement\bin\Debug\net10.0\BankingManagement.deps.json
+D:\HCL\Day17\BankingManagement\bin\Debug\net10.0\BankingManagement.runtimeconfig.json
+D:\HCL\Day17\BankingManagement\bin\Debug\net10.0\BankingManagement.dll
+D:\HCL\Day17\BankingManagement\bin\Debug\net10.0\BankingManagement.pdb
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfoInputs.cache
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.AssemblyInfo.cs
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.csproj.CoreCompileInputs.cache
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.sourcelink.json
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.dll
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\refint\BankingManagement.dll
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.pdb
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\BankingManagement.genruntimeconfig.cache
+D:\HCL\Day17\BankingManagement\obj\Debug\net10.0\ref\BankingManagement.dll
