@@ -1,0 +1,15 @@
+D:\HCL\Day18\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.exe
+D:\HCL\Day18\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.deps.json
+D:\HCL\Day18\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.runtimeconfig.json
+D:\HCL\Day18\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.dll
+D:\HCL\Day18\VehicleRentalSystem\bin\Debug\net10.0\VehicleRentalSystem.pdb
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.GeneratedMSBuildEditorConfig.editorconfig
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.AssemblyInfoInputs.cache
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.AssemblyInfo.cs
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.csproj.CoreCompileInputs.cache
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.sourcelink.json
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.dll
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\refint\VehicleRentalSystem.dll
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.pdb
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\VehicleRentalSystem.genruntimeconfig.cache
+D:\HCL\Day18\VehicleRentalSystem\obj\Debug\net10.0\ref\VehicleRentalSystem.dll
