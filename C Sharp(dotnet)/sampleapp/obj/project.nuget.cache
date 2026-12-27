@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "TwnuAoQvxZs=",
+  "dgSpecHash": "848uP+i6fsQ=",
   "success": true,
   "projectFilePath": "D:\\HCL\\C Sharp(dotnet)\\sampleapp\\sampleapp.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\revat\\.nuget\\packages\\system.speech\\11.0.1\\system.speech.11.0.1.nupkg.sha512"
+  ],
   "logs": []
 }

@@ -1,0 +1,15 @@
+D:\HCL\Day19 Task1\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.exe
+D:\HCL\Day19 Task1\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.deps.json
+D:\HCL\Day19 Task1\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.runtimeconfig.json
+D:\HCL\Day19 Task1\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.dll
+D:\HCL\Day19 Task1\CourierManagementSystem\bin\Debug\net10.0\CourierManagementSystem.pdb
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfoInputs.cache
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.AssemblyInfo.cs
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.csproj.CoreCompileInputs.cache
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.sourcelink.json
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.dll
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\refint\CourierManagementSystem.dll
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.pdb
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\CourierManagementSystem.genruntimeconfig.cache
+D:\HCL\Day19 Task1\CourierManagementSystem\obj\Debug\net10.0\ref\CourierManagementSystem.dll
