@@ -1,0 +1,15 @@
+D:\HCL\Day19 Task2\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.exe
+D:\HCL\Day19 Task2\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.deps.json
+D:\HCL\Day19 Task2\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.runtimeconfig.json
+D:\HCL\Day19 Task2\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.dll
+D:\HCL\Day19 Task2\HttpResponseHandler\bin\Debug\net10.0\HttpResponseHandler.pdb
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.GeneratedMSBuildEditorConfig.editorconfig
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.AssemblyInfoInputs.cache
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.AssemblyInfo.cs
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.csproj.CoreCompileInputs.cache
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.sourcelink.json
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.dll
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\refint\HttpResponseHandler.dll
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.pdb
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\HttpResponseHandler.genruntimeconfig.cache
+D:\HCL\Day19 Task2\HttpResponseHandler\obj\Debug\net10.0\ref\HttpResponseHandler.dll
